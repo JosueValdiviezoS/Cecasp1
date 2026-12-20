@@ -1,0 +1,23 @@
+{
+ "fuente": "https://www.senamhi.gob.pe/?dp=piura&p=avisos-meteorologicos",
+ "avisos": [
+  {
+   "nro": 529,
+   "titulo": "Precipitaciones en la costa norte y sierra",
+   "estado": "emitido",
+   "emision": "2026-12-19",
+   "inicio": "2026-12-21",
+   "fin": "2026-12-23",
+   "nivel": "NARANJA"
+  },
+  {
+   "nro": 522,
+   "titulo": "Precipitaciones en la costa norte y centro; y sierra",
+   "estado": "vigente",
+   "emision": "2026-12-16",
+   "inicio": "2026-12-18",
+   "fin": "2026-12-20",
+   "nivel": "ROJO"
+  }
+ ]
+}

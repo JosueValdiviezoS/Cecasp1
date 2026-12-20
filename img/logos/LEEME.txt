@@ -1,0 +1,7 @@
+Logos de las instituciones (los nombres deben ser exactos):
+  unp.png                 Universidad Nacional de Piura   (ya está: escudo oficial, Wikimedia Commons)
+  iila.png                IILA                            (ya está: logo oficial del Drive del cliente)
+  aics.png                AICS                            (ya está: logo oficial del Drive del cliente)
+  facultad-agronomia.png  Facultad de Agronomía - UNP     (ya está: Drive del cliente)
+  gore-piura.png          Gobierno Regional de Piura      (ya está: Drive del cliente)
+Mientras falte un logo, la página muestra la sigla de la institución.

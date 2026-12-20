@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Noticias · CECASP</title>
+<meta name="description" content="Actualidad y noticias del CECASP: las publicaciones de nuestra página de Facebook.">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--f9:#0e1a14;--f8:#13231b;--f7:#1b3027;--f6:#264035;--sand:#c8b38a;--cream:#f6f3ec;--paper:#fffdf9;--ink:#16211b;--mute:#5d6a62;--line:#e1dbcf;--dl:rgba(255,255,255,.12);--dm:#a9b8ae}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{width:min(1180px,100% - 48px);margin:0 auto}
+/* barra */
+nav{position:sticky;top:0;z-index:10;background:var(--f9);border-bottom:1px solid var(--dl)}
+.nb{display:flex;align-items:center;gap:20px;height:68px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff;margin-right:auto}
+.brand img{width:42px;height:42px;border-radius:10px;background:#fff;object-fit:contain;padding:3px}
+.brand span{font:500 .95rem/1 Jost,sans-serif;letter-spacing:.32em}
+.nl{display:flex;gap:22px;font-size:.82rem;letter-spacing:.04em}
+.nl a{color:#dfe7e1;text-decoration:none}.nl a:hover{color:var(--sand)}
+.back{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border:1px solid var(--dl);color:#fff;text-decoration:none;font-size:.78rem;letter-spacing:.06em;border-radius:99px}
+.back:hover{background:var(--f7)}
+@media(max-width:760px){.nl{display:none}}
+/* cabecera */
+header{background:var(--f9);color:#fff;padding:64px 0 120px}
+.eb{display:inline-flex;align-items:center;gap:12px;font:600 .7rem/1 Inter,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--sand)}
+.eb::before{content:"";width:28px;height:1px;background:var(--sand)}
+h1{font:600 clamp(2rem,4.6vw,3.2rem)/1.08 Jost,sans-serif;margin:18px 0 14px;letter-spacing:-.01em}
+h1 b{color:var(--sand);font-weight:600}
+header p{max-width:620px;margin:0;color:#c9d4cc;font-size:1.05rem}
+/* cuerpo */
+main{margin-top:-80px;padding-bottom:90px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,500px);gap:40px;align-items:start}
+.side{position:sticky;top:100px;display:grid;gap:18px}
+.box{background:#fff;border-radius:18px;padding:26px;box-shadow:0 0 0 1px var(--line),0 30px 60px -40px rgba(14,26,20,.45)}
+.box h2{font:600 1.25rem/1.25 Jost,sans-serif;margin:0 0 10px}
+.box p{margin:0;color:var(--mute);font-size:.95rem}
+.tip{display:flex;gap:14px;align-items:flex-start;margin-top:18px;padding:14px 16px;border-radius:12px;background:var(--cream);font-size:.9rem}
+.tip svg{flex:none;width:22px;height:22px;fill:none;stroke:var(--f6);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.soc{display:grid;gap:10px;margin-top:6px}
+.soc a{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;text-decoration:none;box-shadow:0 0 0 1px var(--line);font-size:.92rem;transition:box-shadow .25s,transform .25s}
+.soc a:hover{box-shadow:0 0 0 1px var(--sand);transform:translateY(-2px)}
+.soc i{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:#fff;font:700 .9rem/1 Inter,sans-serif;font-style:normal}
+.dark{background:var(--f8);color:#fff}.dark p{color:var(--dm)}
+.dark a.cta{display:inline-flex;margin-top:18px;padding:13px 20px;border-radius:99px;background:var(--sand);color:var(--f9);text-decoration:none;font:600 .8rem/1 Inter,sans-serif;letter-spacing:.06em}
+/* recuadro de Facebook */
+.fbx-card{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 50px 90px -50px rgba(14,26,20,.6),0 0 0 1px var(--line)}
+.fbx-top{display:flex;align-items:center;gap:12px;padding:14px 18px;background:var(--f7);color:#fff}
+.fbx-top img{width:40px;height:40px;border-radius:10px;background:#fff;object-fit:contain;padding:3px}
+.fbx-top div{flex:1;display:flex;flex-direction:column;gap:3px}
+.fbx-top b{font:600 .98rem/1.2 Jost,sans-serif}.fbx-top span{font-size:.74rem;color:var(--dm)}
+.fbx-f{flex:none;width:30px;height:30px;border-radius:50%;background:#1877f2;color:#fff;display:grid;place-items:center;font:700 1.05rem/1 Inter,sans-serif;font-style:normal}
+.fbx-fr{position:relative;display:flex;justify-content:center;background:#fff;min-height:300px;padding:0 0 4px}
+.fbx-fr iframe{position:relative;z-index:1;display:block;border:0;max-width:100%;background:transparent}
+.fbx-alt{position:absolute;inset:0;margin:0;display:grid;place-items:center;padding:24px;text-align:center;color:var(--mute);font-size:.9rem}
+.fbx-alt a{color:var(--f6)}
+@media(max-width:960px){.grid{grid-template-columns:1fr}.side{position:static;order:2}.fbx-card{max-width:500px;width:100%;margin:0 auto}}
+footer{background:var(--f9);color:var(--dm);padding:28px 0;font-size:.82rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between}
+footer a{color:#dfe7e1;text-decoration:none}
+</style></head><body>
+
+<nav><div class="wrap nb">
+<a class="brand" href="index.html"><img src="img/logo.jpg" alt="Logo CECASP"><span>CECASP</span></a>
+<div class="nl"><a href="index.html#cecasp">El CECASP</a><a href="index.html#infraestructura">Infraestructura</a><a href="index.html#hacemos">Qué hacemos</a><a href="estacion.html">Estación</a><a href="index.html#contacto">Contacto</a></div>
+<a class="back" href="index.html">← Inicio</a>
+</div></nav>
+
+<header><div class="wrap">
+<span class="eb">Actualidad y noticias</span>
+<h1>Lo último <b>del CECASP</b></h1>
+<p>Todas nuestras publicaciones de Facebook, de la más reciente a la más antigua: actividades, visitas, capacitaciones y resultados del centro.</p>
+</div></header>
+
+<main><div class="wrap grid">
+<aside class="side">
+<div class="box"><h2>Publicaciones de nuestra página</h2><p>Esta sección se actualiza sola cada vez que publicamos en Facebook.</p>
+<div class="tip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="m6 13 6 6 6-6"/></svg><span>Desplázate dentro del recuadro para ver publicaciones anteriores. Toca una publicación para verla completa en Facebook.</span></div></div>
+<div class="box"><h2>Síguenos</h2>
+<div class="soc">
+<a href="https://www.facebook.com/profile.php?id=61556795847342" target="_blank" rel="noopener noreferrer"><i style="background:#1877f2">f</i>Facebook</a>
+<a href="https://www.instagram.com/agrososteniblepiura/" target="_blank" rel="noopener noreferrer"><i style="background:linear-gradient(45deg,#f9a825,#e91e63,#7b1fa2)">IG</i>Instagram</a>
+<a href="https://www.whatsapp.com/channel/0029VadwCGv0G0XhcVPNFn3I" target="_blank" rel="noopener noreferrer"><i style="background:#25d366">W</i>Canal de WhatsApp</a>
+</div></div>
+<div class="box dark"><h2>¿Quieres visitarnos?</h2><p>Coordina una visita guiada, tu tesis o prácticas, o asistencia técnica.</p><a class="cta" href="index.html#contacto">Escríbenos →</a></div>
+</aside>
+
+<div class="fbx-card"><div class="fbx-top"><img src="img/logo.jpg" alt=""><div><b>Proyecto Agricultura Sostenible – Piura</b><span>Publicaciones en Facebook</span></div><i class="fbx-f" aria-hidden="true">f</i></div>
+<div class="fbx-fr" data-fb="full"><p class="fbx-alt">Cargando publicaciones… Si no aparecen, <a href="https://www.facebook.com/profile.php?id=61556795847342" target="_blank" rel="noopener noreferrer">ábrelas en Facebook ↗</a></p></div></div>
+</div></main>
+
+<footer><div class="wrap"><span>© 2026 CECASP Piura · Agricultura sostenible y resiliente al cambio climático</span><span><a href="index.html">Inicio</a> · <a href="estacion.html">Estación meteorológica</a> · <a href="index.html#contacto">Contacto</a></span></div></footer>
+
+<script>
+/* Recuadro oficial de Facebook (Page Plugin): se ajusta al ancho (máx. 500 px, límite de Facebook) y al alto de la pantalla */
+(function(){var PAGE="https://www.facebook.com/profile.php?id=61556795847342",boxes=[].slice.call(document.querySelectorAll(".fbx-fr[data-fb]"));if(!boxes.length)return;
+ function hFor(b){var h=+b.dataset.h||0;if(b.dataset.fb==="full")h=Math.max(620,Math.min(1400,innerHeight-170));return h}
+ function draw(b){var w=Math.max(180,Math.min(500,Math.floor(b.clientWidth))),h=hFor(b),key=w+"x"+h;if(b.dataset.k===key)return;b.dataset.k=key;
+  var full=b.dataset.fb==="full",q="href="+encodeURIComponent(PAGE)+"&tabs=timeline&width="+w+"&height="+h+"&small_header="+(full?"false":"true")+"&hide_cover="+(full?"false":"true")+"&show_facepile=false&adapt_container_width=true&locale=es_LA";
+  var f=b.querySelector("iframe");if(!f){f=document.createElement("iframe");f.title="Publicaciones del CECASP en Facebook";f.setAttribute("allow","encrypted-media; clipboard-write; web-share");f.setAttribute("allowfullscreen","");b.appendChild(f)}
+  f.width=w;f.height=h;f.style.width=w+"px";f.style.height=h+"px";f.src="https://www.facebook.com/plugins/page.php?"+q}
+ boxes.forEach(draw);var t;addEventListener("resize",function(){clearTimeout(t);t=setTimeout(function(){boxes.forEach(draw)},400)})})();
+</script>
+</body></html>

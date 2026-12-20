@@ -19,6 +19,10 @@ jobs:
           python-version: '3.12'
       - run: pip install requests
       - run: python actualizar.py
+      - name: Avisos de lluvia de SENAMHI (si falla, la estación sigue igual)
+        run: python avisos.py
+        continue-on-error: true
+        timeout-minutes: 1
       - name: Guardar lecturas nuevas
         run: |
           git config user.name "robot-meteo"
