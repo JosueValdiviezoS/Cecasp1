@@ -9,7 +9,7 @@ Ejemplo: compostaje-1.jpg y compostaje-1-m.jpg
 
 Para agregar una foto, crea los dos archivos con el número siguiente y añade en index.html
 un botón <button class="gal-i" ...> más dentro de la galería de esa ficha, con su texto en alt
-(ese texto es el que se lee debajo de la foto). Las flechas, los puntos y el contador se crean solos.
-La primera foto es la que se ve al frente del mazo.
+(ese texto se lee al abrir la foto en grande). Las flechas y las líneas se crean solas.
+La primera foto es la que se ve primero en la ficha.
 
 Ahora: campos 4, invernaderos 4, siembra 4, reservorio 3, compostaje 4, maquinaria 4 (todas fotos reales del CECASP).
