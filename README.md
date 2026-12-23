@@ -9,7 +9,7 @@ El sitio tiene dos páginas:
 | Página | Archivo | Para qué sirve |
 |---|---|---|
 | Página principal | `index.html` | Presenta el centro: invernaderos en 3D, líneas de trabajo, la estación, quiénes somos y el formulario para agendar visitas. |
-| Estación meteorológica | `estacion.html` | Clima de hoy, gráficas, ETo y ETc por cultivo, historial descargable y novedades de las redes. |
+| Estación meteorológica | `estacion.html` | Clima de hoy, gráficas, ETo y ETc por cultivo e historial descargable. |
 
 Es un sitio estático: no tiene servidor ni base de datos. GitHub Pages sirve los archivos y GitHub Actions actualiza los datos del clima de forma automática.
 
@@ -88,7 +88,7 @@ Es un sitio estático: no tiene servidor ni base de datos. GitHub Pages sirve lo
 
 ### La página `estacion.html`
 
-Lee `data/reciente.json`, `data/diario.csv` y `data/etc_diaria.csv`. Muestra el resumen del día, gráficas por parámetro, ETo y ETc por cultivo, la descarga del historial y una sección de **Novedades** con enlaces a Facebook e Instagram.
+Lee `data/reciente.json`, `data/diario.csv` y `data/etc_diaria.csv`. Muestra el resumen del día, gráficas por parámetro, ETo y ETc por cultivo y la descarga del historial.
 
 > ⚠️ No reemplaces `data/lecturas.csv` por una versión más corta: se perdería el historial.
 
