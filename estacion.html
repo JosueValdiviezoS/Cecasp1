@@ -206,6 +206,15 @@ footer{background:var(--f9);color:var(--dm)}.copy{border-color:var(--dl)}.fc h3{
 .sx-lv.l1 i:nth-of-type(-n+1),.sx-lv.l2 i:nth-of-type(-n+2),.sx-lv.l3 i:nth-of-type(-n+3),.sx-lv.l4 i{background:#9fd3ff}
 .sx-lv.l3 i:nth-of-type(-n+3),.sx-lv.l4 i{background:#ffc24d}.sx-lv.l4 i{background:#ff7a59}
 .sx-lv em{font-style:normal;margin-left:6px;color:#fff}
+button.sx-lv{padding:8px;margin:3px -8px -8px;border:0;border-radius:10px;background:none;text-align:left;cursor:pointer;transition:background .2s}
+button.sx-lv:hover,button.sx-lv[aria-expanded=true]{background:rgba(255,255,255,.12)}button.sx-lv:focus-visible{outline:2px solid #ffd447;outline-offset:1px}
+.sx-cond .sx-lv svg{width:15px;height:15px;margin-left:5px;flex:none;filter:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;opacity:.8}
+.esc{position:absolute;z-index:40;width:min(300px,calc(100vw - 32px));box-sizing:border-box;padding:12px 14px;border-radius:18px;background:#10201a;border:1px solid rgba(255,255,255,.2);box-shadow:0 18px 50px rgba(0,0,0,.55);color:#e8efea;font:500 14px/1.4 Inter,sans-serif;animation:escin .18s ease-out}
+.esc[hidden]{display:none}.esc:focus{outline:none}@keyframes escin{from{opacity:0;transform:translateY(-6px)}}@media(prefers-reduced-motion:reduce){.esc{animation:none}}
+.esc b{display:block;font:700 17px/1.2 Jost,sans-serif;color:#fff}.esc p{margin:1px 0 6px;font-size:12.5px;color:#b9c7bf}
+.esc ul{list-style:none;margin:0;padding:0}.esc li{display:flex;align-items:center;gap:10px;padding:5px 10px;border-radius:9px}
+.esc li i{flex:none;width:10px;height:10px;border-radius:50%;background:var(--c)}.esc li em{margin-left:auto;font-style:normal;color:#cfdad3;white-space:nowrap}
+.esc li.on{background:rgba(255,255,255,.13);box-shadow:inset 3px 0 var(--c);font-weight:700;color:#fff}.esc li.on em{color:#fff}
 /* contraste: sombras suaves detrás del texto y de la temperatura, viñeta en los bordes */
 .sx-shade{position:absolute;inset:0;z-index:-2;pointer-events:none;
  background:linear-gradient(90deg,rgba(4,10,7,.82) 0%,rgba(4,10,7,.6) 26%,rgba(4,10,7,.18) 50%,rgba(4,10,7,0) 62%),
@@ -577,7 +586,7 @@ nav#menu .mn-items a>i{width:44px;font:inherit;letter-spacing:0;color:#c8d3cc}na
   <p class="hx-btns"><a class="btn sun" href="#resumen">Ver resumen del día</a><a class="btn ghost" href="#parametros">Ver gráficas</a></p></div>
   <div class="sx-now" aria-live="polite"><div class="sx-lbl">Ahora en el CECASP · <span id="hAhora">–</span></div>
    <div class="sx-t" id="bigT">–</div><div class="sx-mm" id="mmT"></div>
-   <div class="sx-cond"><span id="condI"></span><div><b id="cond">Cargando…</b><div class="sx-mr" id="condR" hidden></div><small id="condX"></small><div class="sx-lv" id="lvM" hidden><span id="lvP">Intensidad en la última hora</span><i></i><i></i><i></i><i></i><em id="lvT"></em></div></div></div>
+   <div class="sx-cond"><span id="condI"></span><div><b id="cond">Cargando…</b><div class="sx-mr" id="condR" hidden></div><small id="condX"></small><button type="button" class="sx-lv" id="lvM" aria-haspopup="dialog" aria-expanded="false" aria-controls="esc" title="Ver la escala" hidden><span id="lvP">Intensidad en la última hora</span><i></i><i></i><i></i><i></i><em id="lvT"></em><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 11v6M12 7v.01"/></svg></button></div></div>
    <div class="sx-pills" id="pills"></div></div>
  </div>
  <a class="sx-down" href="#lect" aria-label="Bajar a la última lectura"><span>Última lectura</span><i></i></a>
@@ -729,7 +738,8 @@ function horaNum(ts){return +ts.slice(11,13)+ts.slice(14,16)/60}
    leve ≤ 2 · moderada ≤ 15 · fuerte ≤ 30 · muy fuerte > 30.
    Para probarla sin esperar a que llueva: estacion.html#lluvia-leve, #lluvia-moderada, #lluvia-fuerte o #lluvia-muy-fuerte */
 var NIVEL=["","Lluvia leve","Lluvia moderada","Lluvia fuerte","Lluvia muy fuerte"],SIMR={"leve":0.4,"moderada":3,"fuerte":10,"muy-fuerte":20};  // mm en 30 min; la simulación supone lo mismo en la media hora anterior
-function nivelLluvia(mm){return mm<=0?0:mm<=2?1:mm<=15?2:mm<=30?3:4}
+var ESCALA=[2,15,30];  // mm en la última hora: hasta dónde llega cada nivel (de aquí salen también los valores del recuadro de la escala)
+function nivelLluvia(mm){return mm<=0?0:mm<=ESCALA[0]?1:mm<=ESCALA[1]?2:mm<=ESCALA[2]?3:4}
 function interv(r){var s=n(r.si);return s>0?s:30}
 /* Suma los rf de los 60 min que terminan en la última lectura. Una lectura cuenta si la mitad de su intervalo cae dentro (las horas
    bailan un minuto y así no entra una tercera media hora). min = minutos con datos: si faltan lecturas, no se puede hablar de «última hora». */
@@ -794,8 +804,22 @@ function portada(L,A){LASTL=L;LASTA=A;var c=cielo(L,A),sx=$("sx"),o=$("orb"),p;
  $("mmT").innerHTML='<span class="lo">↓ Mín <b>'+fmt("dmintemp",L.dmintemp)+'°</b></span><span class="hi">↑ Máx <b>'+fmt("dmaxtemp",L.dmaxtemp)+'°</b></span>';
  $("condI").innerHTML=ICW[c.icon];$("cond").textContent=c.txt;$("condX").textContent=c.ex;
  $("condR").hidden=!c.lluv.length;$("condR").innerHTML=c.lluv.map(function(x){return "<span><strong>"+x[0]+"</strong> <i>"+x[1]+"</i></span>"}).join("");
- var lm=$("lvM");lm.hidden=!c.llueve;lm.className="sx-lv l"+(c.llueve?c.lvl:0);$("lvP").textContent="Intensidad en "+c.per;$("lvT").textContent=c.llueve?NIVEL[c.lvl].replace("Lluvia ",""):"";
+ var lm=$("lvM");lm.hidden=!c.llueve;lm.className="sx-lv l"+(c.llueve?c.lvl:0);if(c.llueve)escPinta(c);else escCierra();$("lvP").textContent="Intensidad en "+c.per;$("lvT").textContent=c.llueve?NIVEL[c.lvl].replace("Lluvia ",""):"";
  $("pills").innerHTML=pill("h","Humedad",fmt("rh",L.rh)+" %")+pill("w","Viento",fmt("was",L.was)+" km/h "+rumbo(n(L.wdir)))+pill("s","Sol",fmt("sun",L.sun)+" W/m²")}
+/* Escala de intensidad: se abre debajo al tocar la intensidad (así no tapa los datos) y se cierra al tocar fuera, con Escape o al volver a tocarla.
+   Va suelta al final de la página para que la portada (overflow oculto) no la corte. */
+var ESC=document.createElement("div");ESC.className="esc";ESC.id="esc";ESC.hidden=true;ESC.tabIndex=-1;ESC.setAttribute("role","dialog");ESC.setAttribute("aria-labelledby","escT");document.body.appendChild(ESC);
+function escPinta(c){var v=["hasta "+ESCALA[0]+" mm","más de "+ESCALA[0]+" a "+ESCALA[1]+" mm","más de "+ESCALA[1]+" a "+ESCALA[2]+" mm","más de "+ESCALA[2]+" mm"],col=["#9fd3ff","#5ab4ff","#ffc24d","#ff7a59"];
+ ESC.innerHTML='<b id="escT">Intensidad de la lluvia</b><p>'+(c.per=="la última hora"?"Según los mm caídos en la última hora.":"Escala por hora. Falta una lectura: el nivel usa solo "+c.per+".")+'</p><ul>'+
+ v.map(function(x,i){var on=c.lvl==i+1;return '<li style="--c:'+col[i]+'"'+(on?' class="on" aria-current="true"':"")+'><i></i>'+NIVEL[i+1].replace("Lluvia ","").replace(/^./,function(a){return a.toUpperCase()})+'<em>'+x+'</em></li>'}).join("")+'</ul>'}
+function escPos(){var b=$("lvM").getBoundingClientRect(),W=document.documentElement.clientWidth,w=ESC.offsetWidth;
+ ESC.style.left=Math.max(16,Math.min(b.left,W-w-16))+scrollX+"px";ESC.style.top=b.bottom+8+scrollY+"px"}
+function escCierra(foco){if(ESC.hidden)return;ESC.hidden=true;$("lvM").setAttribute("aria-expanded","false");if(foco)$("lvM").focus()}
+$("lvM").addEventListener("click",function(){if(!ESC.hidden)return escCierra();ESC.hidden=false;escPos();this.setAttribute("aria-expanded","true");ESC.focus({preventScroll:true});
+ var falta=ESC.getBoundingClientRect().bottom+12-innerHeight;if(falta>0)scrollBy({top:falta,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})});
+document.addEventListener("pointerdown",function(e){if(!ESC.contains(e.target)&&!$("lvM").contains(e.target))escCierra()});
+document.addEventListener("keydown",function(e){if(e.key=="Escape")escCierra(true);else if(e.key=="Tab"&&!ESC.hidden){e.preventDefault();escCierra(true)}});
+addEventListener("resize",function(){if(!ESC.hidden)escPos()});addEventListener("hashchange",function(){escCierra()});
 // ---- Última lectura: galería con transición de ruido ----
 // Adaptación sin React de morph-gallery.tsx: un solo pase de shader WebGL mezcla dos fotos
 // con un campo de ruido fbm, así la foto anterior se deshace en jirones en vez de fundirse.
