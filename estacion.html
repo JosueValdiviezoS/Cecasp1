@@ -326,7 +326,7 @@ footer{background:var(--f9);color:var(--dm)}.copy{border-color:var(--dl)}.fc h3{
 @media(max-width:860px){.sx-in{grid-template-columns:1fr;gap:30px;padding:56px 20px 110px}.sx-now{justify-self:start;text-align:left}.sx-mm,.sx-pills{justify-content:flex-start}
  .sx-shade{background:linear-gradient(180deg,rgba(4,10,7,.62) 0%,rgba(4,10,7,.45) 40%,rgba(4,10,7,.55) 70%,rgba(4,10,7,.75) 100%);box-shadow:inset 0 0 120px 20px rgba(0,0,0,.45)}.sx-photo{background-position:42% 40%}.sx-orb{--x:80%!important}}
 @media(max-width:700px){.vc,.vc.w4,.vc.w6{grid-column:1/-1}.ttwo{grid-template-columns:1fr;gap:20px}.eqp{grid-template-columns:auto 1fr}.eqs{border:0;padding:0}.vc{min-height:0}}
-@media(max-width:460px){.sx-t{font-size:104px}.sx-cond b{font-size:20px}.sx-pill{padding:8px 12px}.vv{font-size:64px}.vv.m{font-size:48px}.vc{padding:22px;border-radius:24px}.batt{width:124px}.sx-down{display:none}.vc.w6 .vh em{display:none}}
+@media(max-width:460px){.sx-lv{flex-wrap:wrap;row-gap:7px}.sx-lv span{flex-basis:100%}.sx-t{font-size:104px}.sx-cond b{font-size:20px}.sx-pill{padding:8px 12px}.vv{font-size:64px}.vv.m{font-size:48px}.vc{padding:22px;border-radius:24px}.batt{width:124px}.sx-down{display:none}.vc.w6 .vh em{display:none}}
 @media(prefers-reduced-motion:reduce){.sx-flash{display:none}.sx-photo,.sx-haze i,.sx-rain b,.sx-orb,.sx-stars,.ray,.drp line,.flt,.vc,.wave,.wave svg,.anemo .rt,.sunb .rt,.rainb,.sprout,.vbar i,.batt i,.dirc .ar,.sx-down i::after{animation:none!important}}
 
 
@@ -575,7 +575,7 @@ nav#menu .mn-items a>i{width:44px;font:inherit;letter-spacing:0;color:#c8d3cc}na
   <p class="hx-btns"><a class="btn sun" href="#resumen">Ver resumen del día</a><a class="btn ghost" href="#parametros">Ver gráficas</a></p></div>
   <div class="sx-now" aria-live="polite"><div class="sx-lbl">Ahora en el CECASP · <span id="hAhora">–</span></div>
    <div class="sx-t" id="bigT">–</div><div class="sx-mm" id="mmT"></div>
-   <div class="sx-cond"><span id="condI"></span><div><b id="cond">Cargando…</b><small id="condX"></small><div class="sx-lv" id="lvM" hidden><span>Intensidad</span><i></i><i></i><i></i><i></i><em id="lvT"></em></div></div></div>
+   <div class="sx-cond"><span id="condI"></span><div><b id="cond">Cargando…</b><small id="condX"></small><div class="sx-lv" id="lvM" hidden><span id="lvP">Intensidad en la última hora</span><i></i><i></i><i></i><i></i><em id="lvT"></em></div></div></div>
    <div class="sx-pills" id="pills"></div></div>
  </div>
  <a class="sx-down" href="#lect" aria-label="Bajar a la última lectura"><span>Última lectura</span><i></i></a>
@@ -752,7 +752,7 @@ function cielo(L,A){var S=simular(L),hora=S===L?ultimaHora(A,L):{mm:S.rf*2,compl
  if(t!=null){if(t>=32)ex.push("calor intenso");else if(t>=28)ex.push("caluroso");else if(t<=18)ex.push("fresco");else ex.push("templado")}
  if(rh!=null){if(rh>=90)ex.push("aire muy húmedo");else if(rh<=40)ex.push("aire seco")}
  if(w!=null&&w>=20)ex.push("ventoso");else if(w!=null&&w<3)ex.push("sin viento");
- return {f:f,h:h,nub:nub,llueve:llueve,lvl:lvl,gris:f=="dia"&&ra!=null&&ra<=.38,icon:icon,txt:txt,ex:(lluv?lluv+"\n":"")+ex.join(" · ")}}
+ return {f:f,h:h,nub:nub,llueve:llueve,lvl:lvl,per:hora.completa?"la última hora":"los últimos "+interv(L)+" min",gris:f=="dia"&&ra!=null&&ra<=.38,icon:icon,txt:txt,ex:(lluv?lluv+"\n":"")+ex.join(" · ")}}
 function pill(ic,l,v){return '<div class="sx-pill"><svg viewBox="0 0 24 24">'+IC[ic]+'</svg><span>'+l+'</span><b>'+v+'</b></div>'}
 function lluvia(lv){var r=$("rain");lv=lv||0;if(String(lv)===r.dataset.lv)return;r.dataset.lv=lv;if(!lv){r.innerHTML="";return}
  /* por nivel: cantidad de gotas, largo, rapidez (s), inclinación (°) y grosor (px) */
@@ -791,7 +791,7 @@ function portada(L,A){LASTL=L;LASTA=A;var c=cielo(L,A),sx=$("sx"),o=$("orb"),p;
  $("hAhora").textContent=dm(L.ts);
  $("mmT").innerHTML='<span class="lo">↓ Mín <b>'+fmt("dmintemp",L.dmintemp)+'°</b></span><span class="hi">↑ Máx <b>'+fmt("dmaxtemp",L.dmaxtemp)+'°</b></span>';
  $("condI").innerHTML=ICW[c.icon];$("cond").textContent=c.txt;$("condX").textContent=c.ex;
- var lm=$("lvM");lm.hidden=!c.llueve;lm.className="sx-lv l"+(c.llueve?c.lvl:0);$("lvT").textContent=c.llueve?NIVEL[c.lvl].replace("Lluvia ",""):"";
+ var lm=$("lvM");lm.hidden=!c.llueve;lm.className="sx-lv l"+(c.llueve?c.lvl:0);$("lvP").textContent="Intensidad en "+c.per;$("lvT").textContent=c.llueve?NIVEL[c.lvl].replace("Lluvia ",""):"";
  $("pills").innerHTML=pill("h","Humedad",fmt("rh",L.rh)+" %")+pill("w","Viento",fmt("was",L.was)+" km/h "+rumbo(n(L.wdir)))+pill("s","Sol",fmt("sun",L.sun)+" W/m²")}
 // ---- Última lectura: galería con transición de ruido ----
 // Adaptación sin React de morph-gallery.tsx: un solo pase de shader WebGL mezcla dos fotos
