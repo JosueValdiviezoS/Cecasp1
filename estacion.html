@@ -735,14 +735,20 @@ function ultimaHora(A,L){var fin=ms(L.ts),mm=0,min=0;
  A.forEach(function(r){var t=ms(r.ts),s=interv(r);if(t<=fin&&t-s*3e4>fin-36e5&&n(r.rf)!=null){mm+=r.rf;min+=s}});
  return {mm:Math.round(mm*10)/10,completa:min>=55}}
 function mmTx(v){return v.toFixed(1).replace(".0","").replace(".",",")+" mm"}
-function simular(L){var m=/^#lluvia-(leve|moderada|fuerte|muy-fuerte)$/.exec(location.hash);if(!m)return L;var o={};for(var k in L)o[k]=L[k];o.rf=SIMR[m[1]];o.si=30;o.leaf=0;o.rh=Math.max(90,n(L.rh)||0);return o}
+/* Lluvia del día (drf). La estación la reinicia a medianoche, pero a veces la primera lectura del día aún trae el total de ayer: se nota
+   porque es igual a la última de ayer más lo caído en el intervalo. Durante la primera hora se dice «desde medianoche», porque la última hora
+   también incluye lluvia de ayer y puede ser mayor. */
+function lluviaDia(L,A){var d=n(L.drf);if(d==null)return "";
+ var ay=A.filter(function(r){return r.ts.slice(0,10)<L.ts.slice(0,10)}).pop(),da=ay?n(ay.drf):null,prim=horaNum(L.ts)<1;
+ return " · "+mmTx(d)+(prim&&da>0&&Math.abs(da+(n(L.rf)||0)-d)<.05?" ayer":prim?" desde medianoche":" hoy")}
+function simular(L){var m=/^#lluvia-(leve|moderada|fuerte|muy-fuerte)$/.exec(location.hash);if(!m)return L;var o={};for(var k in L)o[k]=L[k];o.rf=SIMR[m[1]];o.si=30;o.drf=Math.max(n(L.drf)||0,o.rf*2);o.leaf=0;o.rh=Math.max(90,n(L.rh)||0);return o}
 function cielo(L,A){var S=simular(L),hora=S===L?ultimaHora(A,L):{mm:S.rf*2,completa:true};L=S;var h=horaNum(L.ts),f=h<5.5||h>=19?"noche":h<7.5?"alba":h<17?"dia":"tarde",sun=n(L.sun),rf=n(L.rf),
  cs=Math.max(0,1050*Math.sin(Math.PI*(h-6)/12.5)),ra=cs>120&&sun!=null?sun/cs:null,
  lf_=n(L.leaf),rh_=n(L.rh),llueve=rf!=null&&rf>0&&(lf_==null||lf_<=10)&&(rh_==null||rh_>=85),icon=llueve?"lluvia":f=="noche"?"luna":ra==null?"parcial":ra>.68?"sol":ra>.38?"parcial":"nube",
  lvl=llueve?nivelLluvia(hora.mm):0,
  txt=llueve?NIVEL[lvl]:f=="noche"?"Noche en el campo":ra==null?(f=="alba"?"Amanece":"Atardece"):ra>.68?"Soleado":ra>.38?"Parcialmente nublado":"Nublado",
  nub=llueve?.95:f=="noche"?.35:ra==null?.45:ra>.68?.12:ra>.38?.55:.95,ex=[],lluv="",t=n(L.temp),rh=n(L.rh),w=n(L.was);
- if(llueve)lluv=mmTx(rf)+" en "+interv(L)+" min"+(hora.completa?" · "+mmTx(hora.mm)+" en la última hora":"");
+ if(llueve)lluv=(hora.completa?mmTx(hora.mm)+" en la última hora":mmTx(rf)+" en "+interv(L)+" min")+lluviaDia(L,A);
  if(t!=null){if(t>=32)ex.push("calor intenso");else if(t>=28)ex.push("caluroso");else if(t<=18)ex.push("fresco");else ex.push("templado")}
  if(rh!=null){if(rh>=90)ex.push("aire muy húmedo");else if(rh<=40)ex.push("aire seco")}
  if(w!=null&&w>=20)ex.push("ventoso");else if(w!=null&&w<3)ex.push("sin viento");
