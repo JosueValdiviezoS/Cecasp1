@@ -533,35 +533,58 @@ body.fg-reveal #menu li:nth-child(1){transition-delay:.3s}body.fg-reveal #menu l
 .stats.go b::after{width:42px}
 @media(prefers-reduced-motion:reduce){.w>i,.stg>*,.ln.chips li{transform:none!important;opacity:1!important;filter:none!important;transition:none!important}.mq-t{animation:none!important}}
 
-/* galerías de fotos en las fichas de infraestructura */
-.gal{position:absolute;inset:0;z-index:0}
-.gal-t{display:flex;height:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;overscroll-behavior-x:contain}
-.gal-t::-webkit-scrollbar{display:none}
-.gal-i{flex:0 0 100%;height:100%;scroll-snap-align:start;border:0;padding:0;margin:0;background:none;cursor:zoom-in;position:relative;overflow:hidden}
-.ifo .gal-i img{position:static;width:100%;height:100%;object-fit:cover;display:block}
-.gal-i:focus-visible{outline:3px solid var(--sand);outline-offset:-3px}
-.gal::after{content:"";position:absolute;left:0;right:0;bottom:0;height:56px;background:linear-gradient(transparent,rgba(8,16,12,.55));pointer-events:none}
-.gal-a{position:absolute;top:50%;z-index:2;width:38px;height:38px;margin-top:-19px;border:0;border-radius:50%;display:grid;place-items:center;background:rgba(255,253,249,.92);color:var(--f9);cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.25);opacity:0;transition:opacity .25s,transform .25s}
-.gal-a svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-.gal-p{left:10px}.gal-n{right:10px}.gal-a:hover{transform:scale(1.08)}.gal-a[disabled]{opacity:0!important;pointer-events:none}
-.ifc:hover .gal-a,.gal-a:focus-visible{opacity:1}
-.gal-d{position:absolute;left:0;right:0;bottom:12px;z-index:2;display:flex;justify-content:center;gap:6px;pointer-events:none}
-.gal-d i{width:7px;height:7px;border-radius:99px;background:rgba(255,255,255,.55);transition:width .3s,background .3s}.gal-d i.on{width:20px;background:#fff}
-.gal-c{position:absolute;top:16px;right:16px;z-index:2;font:600 .72rem/1 Inter,sans-serif;letter-spacing:.08em;color:#fff;background:rgba(8,16,12,.55);padding:6px 9px;border-radius:99px;pointer-events:none}
-.ifo .fn{z-index:2;pointer-events:none}
-@media (hover:none){.gal-a{display:none}}
-.lbx{position:fixed;inset:0;z-index:200;display:grid;grid-template-rows:auto 1fr auto;background:rgba(6,12,9,.97);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#f3f6f4;opacity:0;transition:opacity .25s}
+/* galerías de infraestructura: mazo de fotos en la ficha (adaptado de "Memories Card", 21st.dev) */
+.ifo:has(.gal){height:336px}
+.gal{position:absolute;inset:0;z-index:1}
+.gal-t{position:absolute;left:50%;top:26px;width:min(268px,calc(100% - 92px));height:238px;transform:translateX(-50%);perspective:1200px}
+.gal-i{position:absolute;inset:0;display:flex;flex-direction:column;padding:7px;margin:0;border:0;border-radius:18px;background:var(--paper);color:var(--ink);text-align:left;cursor:grab;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;box-shadow:0 1px 2px rgba(0,0,0,.12),0 20px 34px -18px rgba(0,0,0,.6);will-change:transform}
+.gal-i:active{cursor:grabbing}
+.gal-i[aria-hidden]{pointer-events:none}
+.ifc .ifo .gal-i img{position:static;flex:1;min-height:0;width:100%;height:0;object-fit:cover;border-radius:12px;display:block;transform:none;pointer-events:none}
+.gal-k{display:flex;align-items:center;height:46px;padding:2px 7px 0;font:500 .95rem/1.2 Jost,sans-serif;transition:opacity .4s}
+.gal-c{position:absolute;top:15px;right:15px;padding:5px 9px;border-radius:99px;background:rgba(255,253,249,.88);color:#3f4c44;font:600 .7rem/1 Inter,sans-serif;font-variant-numeric:tabular-nums;transition:opacity .4s}
+.gal-i[aria-hidden] :is(.gal-k,.gal-c){opacity:0}
+.gal-i:focus-visible{outline:3px solid var(--sand);outline-offset:3px}
+.gal-b{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);z-index:9;display:flex;align-items:center;gap:4px;padding:3px;border-radius:99px;background:rgba(8,16,12,.42)}
+.gal-b button{border:0;background:none;padding:0;cursor:pointer;color:#fff;border-radius:99px}
+.gal-b button:focus-visible,.lbx button:focus-visible{outline:2px solid var(--sand);outline-offset:2px}
+.gal-a{width:32px;height:32px;display:grid;place-items:center;transition:background .3s}
+.gal-b .gal-a{background:rgba(255,253,249,.14)}.gal-b .gal-a:hover{background:rgba(255,253,249,.3)}
+.gal-a svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.gal-d{width:14px;height:32px;display:grid;place-items:center;transition:width .5s cubic-bezier(.22,1,.36,1)}
+.gal-d i{width:7px;height:7px;border-radius:99px;background:rgba(255,255,255,.4);transition:width .5s cubic-bezier(.22,1,.36,1),background .5s}
+.gal-d:hover i{background:rgba(255,255,255,.75)}
+.gal-d[aria-current]{width:28px}.gal-d[aria-current] i{width:22px;background:var(--sand)}
+.gal-s{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.ifo:has(.gal) .fn{left:12px;top:12px;z-index:2;pointer-events:none}
+
+/* fotos en grande: abanico 3D con reflejo (adaptado de "Cover Deck", 21st.dev) */
+.lbx{position:fixed;inset:0;z-index:200;display:grid;grid-template-rows:auto minmax(0,1fr) auto;background:radial-gradient(90% 70% at 50% 42%,#1d3429,#0a130e 78%);color:#f3f6f4;opacity:0;transition:opacity .25s}
 .lbx[hidden]{display:none}.lbx.on{opacity:1}
-.lbx-h{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;font:600 .8rem/1.3 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#cfd8d2}
-.lbx-x,.lbx-a{border:0;border-radius:50%;width:44px;height:44px;display:grid;place-items:center;background:rgba(255,255,255,.1);color:#fff;cursor:pointer;flex:none}
-.lbx-x:hover,.lbx-a:hover{background:rgba(255,255,255,.2)}
+.lbx-h{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;font:600 1.1rem/1.2 Jost,sans-serif}
+.lbx-x,.lbx-a{border:0;border-radius:50%;width:44px;height:44px;display:grid;place-items:center;background:rgba(255,255,255,.1);color:#fff;cursor:pointer;flex:none;transition:background .3s}
+.lbx-x:hover,.lbx-a:hover{background:rgba(255,255,255,.22)}
 .lbx-x svg,.lbx-a svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.lbx-m{position:relative;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;padding:0 14px;min-height:0}
-.lbx-m figure{margin:0;height:100%;min-height:0;display:grid;place-items:center}
-.lbx-m img{max-width:100%;max-height:calc(100vh - 170px);max-height:calc(100dvh - 170px);object-fit:contain;border-radius:8px;box-shadow:0 20px 60px rgba(0,0,0,.5);touch-action:pan-y}
-.lbx-f{padding:14px 18px 22px;text-align:center;font:500 1rem/1.4 Jost,sans-serif;color:#f3f6f4}
-@media (max-width:640px){.lbx-m{grid-template-columns:1fr;padding:0 8px}.lbx-a{position:absolute;bottom:-58px;z-index:1}.lbx-a.p{left:18px}.lbx-a.n{right:18px}.lbx-f{padding:14px 74px 22px}}
-@media (prefers-reduced-motion:reduce){.gal-t{scroll-behavior:auto}.lbx{transition:none}}
+.cf{position:relative;overflow:hidden;touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.cf.arr{cursor:grabbing}
+.cf-c{position:absolute;left:50%;top:46%;will-change:transform}
+.cf-c:not(.on){cursor:pointer}
+.cf-f{position:absolute;inset:0;overflow:hidden;border-radius:16px;background:#22392e center/cover;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 30px 60px -20px rgba(0,0,0,.6)}
+.cf-f img,.cf-r img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.cf-f::after{content:"";position:absolute;inset:0;background:#06100b;opacity:var(--s,0)}
+.cf-r{position:absolute;left:0;right:0;top:calc(100% + 4px);height:38%;overflow:hidden;border-radius:16px;opacity:.26;pointer-events:none;-webkit-mask-image:linear-gradient(rgba(0,0,0,.7),transparent 60%);mask-image:linear-gradient(rgba(0,0,0,.7),transparent 60%)}
+.cf-r img{height:263%;transform:scaleY(-1);filter:blur(2px)}
+.lbx-f{display:grid;justify-items:center;gap:12px;padding:6px 18px max(20px,env(safe-area-inset-bottom));text-align:center}
+.lbx-f p{margin:0;min-height:2.6em;display:grid;place-items:center;font:500 1.25rem/1.3 Jost,sans-serif}
+.lbx-n{display:flex;align-items:center;gap:14px}
+.lbx-n span{min-width:3.4em;font:500 .9rem/1 Inter,sans-serif;font-variant-numeric:tabular-nums;color:#cfd8d2}
+.lbx-r{display:flex}
+.lbx-r button{border:0;background:none;padding:14px 4px;cursor:pointer}
+.lbx-r i{display:block;width:18px;height:2px;border-radius:2px;background:rgba(255,255,255,.32);transition:width .4s cubic-bezier(.22,1,.36,1),background .4s}
+.lbx-r [aria-current] i{width:40px;background:var(--sand)}
+@media (max-width:640px){.lbx-n span{display:none}}
+@media (max-height:520px){.lbx-h{padding:6px 18px}.lbx-f{gap:0;padding-bottom:6px}.lbx-f p{min-height:0;font-size:1rem}}
+@media (prefers-reduced-motion:reduce){.lbx,.gal *,.lbx *{transition:none!important}}
 </style></head><body>
 
 <nav id="nav"><div class="wrap nbar">
@@ -611,12 +634,12 @@ body.fg-reveal #menu li:nth-child(1){transition-delay:.3s}body.fg-reveal #menu l
 <section id="infraestructura"><div class="wrap">
 <div class="head rev"><span class="eb">Infraestructura</span><h2>Un centro equipado para <b>investigar, enseñar y producir</b></h2><p class="lead">Campos, invernaderos, producción de plantines, agua, abonos y maquinaria: así está organizado el CECASP.</p></div>
 <div class="igrid rev">
-<article class="ifc"><div class="ifo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18"/><path d="M5 20c0-5 2-8 7-9"/><path d="M12 11c0-3 2-5 5-5 0 3-2 5-5 5z"/><path d="M12 20v-9"/><path d="M8 16c-2 0-3-1-3-3 2 0 3 1 3 3z"/></svg><div class="gal" aria-roledescription="carrusel" aria-label="Fotos: Campos experimentales"><div class="gal-t"><button class="gal-i" type="button" data-full="img/infra/campos-1.jpg" aria-label="Ver en grande: Ensayos de cultivo en los campos experimentales"><img src="img/infra/campos-1-m.jpg" alt="Ensayos de cultivo en los campos experimentales" loading="lazy" onerror="this.parentNode.remove()"></button><button class="gal-i" type="button" data-full="img/infra/campos-2.jpg" aria-label="Ver en grande: Evaluación de parcelas en campo"><img src="img/infra/campos-2-m.jpg" alt="Evaluación de parcelas en campo" loading="lazy" onerror="this.parentNode.remove()"></button><button class="gal-i" type="button" data-full="img/infra/campos-3.jpg" aria-label="Ver en grande: Campos de lechuga al atardecer"><img src="img/infra/campos-3-m.jpg" alt="Campos de lechuga al atardecer" loading="lazy" onerror="this.parentNode.remove()"></button><button class="gal-i" type="button" data-full="img/infra/campos-4.jpg" aria-label="Ver en grande: Girasoles junto a los invernaderos"><img src="img/infra/campos-4-m.jpg" alt="Girasoles junto a los invernaderos" loading="lazy" onerror="this.parentNode.remove()"></button></div><button class="gal-a gal-p" type="button" aria-label="Foto anterior"><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button><button class="gal-a gal-n" type="button" aria-label="Foto siguiente"><svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button><div class="gal-d" aria-hidden="true"><i></i><i></i><i></i><i></i></div><span class="gal-c" aria-hidden="true">1 / 4</span></div><span class="fn">01</span></div><div class="ifb"><h3>Campos experimentales</h3><p class="idato">4 campos de 1.800 m² cada uno</p><p>Parcelas a campo abierto donde se evalúan cultivos, variedades, fertilización y riego en las condiciones reales del clima de Piura.</p><dl><div><dt>Superficie</dt><dd>4 × 1.800 m²</dd></div><div><dt>Uso</dt><dd>Ensayos de cultivo y tesis</dd></div></dl></div></article>
-<article class="ifc"><div class="ifo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20V11a9 9 0 0 1 18 0v9"/><path d="M3 20h18"/><path d="M12 2v18"/><path d="M7.5 4.5 9 20M16.5 4.5 15 20"/></svg><div class="gal" aria-roledescription="carrusel" aria-label="Fotos: Invernaderos"><div class="gal-t"><button class="gal-i" type="button" data-full="img/infra/invernaderos-1.jpg" aria-label="Ver en grande: Invernadero con cultivo de pimiento"><img src="img/infra/invernaderos-1-m.jpg" alt="Invernadero con cultivo de pimiento" loading="lazy" onerror="this.parentNode.remove()"></button><button class="gal-i" type="button" data-full="img/infra/invernaderos-2.jpg" aria-label="Ver en grande: Tomate bajo invernadero"><img src="img/infra/invernaderos-2-m.jpg" alt="Tomate bajo invernadero" loading="lazy" onerror="this.parentNode.remove()"></button><button class="gal-i" type="button" data-full="img/infra/invernaderos-3.jpg" aria-label="Ver en grande: Invernadero de bambú"><img src="img/infra/invernaderos-3-m.jpg" alt="Invernadero de bambú" loading="lazy" onerror="this.parentNode.remove()"></button><button class="gal-i" type="button" data-full="img/infra/invernaderos-4.jpg" aria-label="Ver en grande: Visita al invernadero hidropónico"><img src="img/infra/invernaderos-4-m.jpg" alt="Visita al invernadero hidropónico" loading="lazy" onerror="this.parentNode.remove()"></button></div><button class="gal-a gal-p" type="button" aria-label="Foto anterior"><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button><button class="gal-a gal-n" type="button" aria-label="Foto siguiente"><svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button><div class="gal-d" aria-hidden="true"><i></i><i></i><i></i><i></i></div><span class="gal-c" aria-hidden="true">1 / 4</span></div><span class="fn">02</span></div><div class="ifb"><h3>Invernaderos</h3><p class="idato">Bambú, hidropónico, vivero y fertirriego</p><p>Ambientes protegidos para cultivar en condiciones controladas y estudiar sistemas de producción intensiva.</p><dl><div><dt>Cantidad</dt><dd>4 invernaderos especializados</dd></div><div><dt>Uso</dt><dd>Agricultura protegida e hidroponía</dd></div></dl><a class="ilink" href="#invernaderos">Recorrer en 3D <i>↓</i></a></div></article>
-<article class="ifc"><div class="ifo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="13" width="18" height="7" rx="1"/><path d="M7 13v-2m5 2v-3m5 3v-2"/><path d="M12 10c0-2 1.5-3.5 3.5-3.5 0 2-1.5 3.5-3.5 3.5zM12 10c0-2-1.5-3.5-3.5-3.5 0 2 1.5 3.5 3.5 3.5z"/></svg><div class="gal" aria-roledescription="carrusel" aria-label="Fotos: Estación de siembra mecanizada"><div class="gal-t"><button class="gal-i" type="button" data-full="img/infra/siembra-1.jpg" aria-label="Ver en grande: Bandejas de plantines con riego aéreo"><img src="img/infra/siembra-1-m.jpg" alt="Bandejas de plantines con riego aéreo" loading="lazy" onerror="this.parentNode.remove()"></button><button class="gal-i" type="button" data-full="img/infra/siembra-2.jpg" aria-label="Ver en grande: Plantines listos para entregar"><img src="img/infra/siembra-2-m.jpg" alt="Plantines listos para entregar" loading="lazy" onerror="this.parentNode.remove()"></button><button class="gal-i" type="button" data-full="img/infra/siembra-3.jpg" aria-label="Ver en grande: Producción de plantines en bandejas"><img src="img/infra/siembra-3-m.jpg" alt="Producción de plantines en bandejas" loading="lazy" onerror="this.parentNode.remove()"></button><button class="gal-i" type="button" data-full="img/infra/siembra-4.jpg" aria-label="Ver en grande: Visita de estudiantes a la estación de siembra"><img src="img/infra/siembra-4-m.jpg" alt="Visita de estudiantes a la estación de siembra" loading="lazy" onerror="this.parentNode.remove()"></button></div><button class="gal-a gal-p" type="button" aria-label="Foto anterior"><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button><button class="gal-a gal-n" type="button" aria-label="Foto siguiente"><svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button><div class="gal-d" aria-hidden="true"><i></i><i></i><i></i><i></i></div><span class="gal-c" aria-hidden="true">1 / 4</span></div><span class="fn">03</span></div><div class="ifb"><h3>Estación de siembra mecanizada</h3><p class="idato">Producción tecnificada de plantines</p><p>Siembra en bandejas y germinación controlada para obtener plantines sanos y uniformes, que se entregan a organizaciones de productores.</p><dl><div><dt>Producción 2025</dt><dd>+255.000 plantines</dd></div><div><dt>Destino</dt><dd>Organizaciones de productores</dd></div></dl></div></article>
-<article class="ifc"><div class="ifo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15c2 0 2 1.5 4.5 1.5S10 15 12 15s2 1.5 4.5 1.5S19 15 21 15"/><path d="M3 19c2 0 2 1.5 4.5 1.5S10 19 12 19s2 1.5 4.5 1.5S19 19 21 19"/><path d="M12 3s-4 4.5-4 7a4 4 0 0 0 8 0c0-2.5-4-7-4-7z"/></svg><div class="gal" aria-roledescription="carrusel" aria-label="Fotos: Reservorio"><div class="gal-t"><button class="gal-i" type="button" data-full="img/infra/reservorio-1.jpg" aria-label="Ver en grande: Reservorio de agua al atardecer"><img src="img/infra/reservorio-1-m.jpg" alt="Reservorio de agua al atardecer" loading="lazy" style="object-position:center" onerror="this.parentNode.remove()"></button><button class="gal-i" type="button" data-full="img/infra/reservorio-2.jpg" aria-label="Ver en grande: Reservorio de 2.200 m³ que abastece el riego"><img src="img/infra/reservorio-2-m.jpg" alt="Reservorio de 2.200 m³ que abastece el riego" loading="lazy" onerror="this.parentNode.remove()"></button><button class="gal-i" type="button" data-full="img/infra/reservorio-3.jpg" aria-label="Ver en grande: Desarenador del sistema de riego"><img src="img/infra/reservorio-3-m.jpg" alt="Desarenador del sistema de riego" loading="lazy" onerror="this.parentNode.remove()"></button></div><button class="gal-a gal-p" type="button" aria-label="Foto anterior"><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button><button class="gal-a gal-n" type="button" aria-label="Foto siguiente"><svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button><div class="gal-d" aria-hidden="true"><i></i><i></i><i></i></div><span class="gal-c" aria-hidden="true">1 / 3</span></div><span class="fn">04</span></div><div class="ifb"><h3>Reservorio</h3><p class="idato">2.200 m³ de almacenamiento</p><p>Almacena el agua que abastece el riego de los campos y los invernaderos del centro.</p><dl><div><dt>Capacidad</dt><dd>2.200 m³</dd></div><div><dt>Incluye</dt><dd>Desarenador</dd></div><div><dt>Uso</dt><dd>Gestión del agua de riego</dd></div></dl></div></article>
-<article class="ifc"><div class="ifo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16l-2-9H6z"/><path d="M9 11c0-3 1.5-5 3-6 1.5 1 3 3 3 6"/><path d="M12 5v6"/><path d="M8 15h8"/></svg><div class="gal" aria-roledescription="carrusel" aria-label="Fotos: Área de compostaje"><div class="gal-t"><button class="gal-i" type="button" data-full="img/infra/compostaje-1.jpg" aria-label="Ver en grande: Pila de compost en su módulo"><img src="img/infra/compostaje-1-m.jpg" alt="Pila de compost en su módulo" loading="lazy" style="object-position:center" onerror="this.parentNode.remove()"></button><button class="gal-i" type="button" data-full="img/infra/compostaje-2.jpg" aria-label="Ver en grande: Módulos de compostaje techados"><img src="img/infra/compostaje-2-m.jpg" alt="Módulos de compostaje techados" loading="lazy" onerror="this.parentNode.remove()"></button><button class="gal-i" type="button" data-full="img/infra/compostaje-3.jpg" aria-label="Ver en grande: Vista general del área de compostaje"><img src="img/infra/compostaje-3-m.jpg" alt="Vista general del área de compostaje" loading="lazy" onerror="this.parentNode.remove()"></button><button class="gal-i" type="button" data-full="img/infra/compostaje-4.jpg" aria-label="Ver en grande: Material en proceso de compostaje"><img src="img/infra/compostaje-4-m.jpg" alt="Material en proceso de compostaje" loading="lazy" onerror="this.parentNode.remove()"></button></div><button class="gal-a gal-p" type="button" aria-label="Foto anterior"><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button><button class="gal-a gal-n" type="button" aria-label="Foto siguiente"><svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button><div class="gal-d" aria-hidden="true"><i></i><i></i><i></i><i></i></div><span class="gal-c" aria-hidden="true">1 / 4</span></div><span class="fn">05</span></div><div class="ifb"><h3>Área de compostaje</h3><p class="idato">Abonos orgánicos y bioles</p><p>Transforma residuos de cosecha y materia orgánica en compost y bioles que nutren el suelo de forma sostenible.</p><dl><div><dt>Produce</dt><dd>Compost y bioles</dd></div><div><dt>Uso</dt><dd>Fertilización sostenible</dd></div></dl></div></article>
-<article class="ifc"><div class="ifo"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="17" r="3"/><circle cx="18" cy="18" r="2"/><path d="M10 17h6"/><path d="M4 14V9h7l2 5"/><path d="M11 9V5h4l1 4"/><path d="M20 16v-4h-7"/></svg><div class="gal" aria-roledescription="carrusel" aria-label="Fotos: Maquinaria agrícola"><div class="gal-t"><button class="gal-i" type="button" data-full="img/infra/maquinaria-1.jpg" aria-label="Ver en grande: Tractor preparando el suelo en una demostración"><img src="img/infra/maquinaria-1-m.jpg" alt="Tractor preparando el suelo en una demostración" loading="lazy" style="object-position:center" onerror="this.parentNode.remove()"></button><button class="gal-i" type="button" data-full="img/infra/maquinaria-2.jpg" aria-label="Ver en grande: Demostración de motocultor a productores"><img src="img/infra/maquinaria-2-m.jpg" alt="Demostración de motocultor a productores" loading="lazy" onerror="this.parentNode.remove()"></button><button class="gal-i" type="button" data-full="img/infra/maquinaria-3.jpg" aria-label="Ver en grande: Trasplantadora mecánica de plantines"><img src="img/infra/maquinaria-3-m.jpg" alt="Trasplantadora mecánica de plantines" loading="lazy" onerror="this.parentNode.remove()"></button><button class="gal-i" type="button" data-full="img/infra/maquinaria-4.jpg" aria-label="Ver en grande: Trasplantadora trabajando en campo"><img src="img/infra/maquinaria-4-m.jpg" alt="Trasplantadora trabajando en campo" loading="lazy" onerror="this.parentNode.remove()"></button></div><button class="gal-a gal-p" type="button" aria-label="Foto anterior"><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button><button class="gal-a gal-n" type="button" aria-label="Foto siguiente"><svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button><div class="gal-d" aria-hidden="true"><i></i><i></i><i></i><i></i></div><span class="gal-c" aria-hidden="true">1 / 4</span></div><span class="fn">06</span></div><div class="ifb"><h3>Maquinaria agrícola</h3><p class="idato">Mecanización y tecnologías agrícolas italianas</p><p>Equipos para mecanizar las labores del campo y demostrar a los productores tecnologías agrícolas italianas.</p><dl><div><dt>Origen</dt><dd>Tecnología italiana</dd></div><div><dt>Equipos</dt><dd>Tractor, trasplantadora y motocultor</dd></div><div><dt>Uso</dt><dd>Mecanización y demostración</dd></div></dl></div></article>
+<article class="ifc"><div class="ifo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18"/><path d="M5 20c0-5 2-8 7-9"/><path d="M12 11c0-3 2-5 5-5 0 3-2 5-5 5z"/><path d="M12 20v-9"/><path d="M8 16c-2 0-3-1-3-3 2 0 3 1 3 3z"/></svg><div class="gal" aria-roledescription="carrusel" aria-label="Fotos: Campos experimentales"><div class="gal-t"><button class="gal-i" type="button" data-full="img/infra/campos-1.jpg" aria-label="Ver en grande: Ensayos de cultivo en los campos experimentales"><img src="img/infra/campos-1-m.jpg" alt="Ensayos de cultivo en los campos experimentales" loading="lazy" onerror="this.parentNode.remove()"></button><button class="gal-i" type="button" data-full="img/infra/campos-2.jpg" aria-label="Ver en grande: Evaluación de parcelas en campo"><img src="img/infra/campos-2-m.jpg" alt="Evaluación de parcelas en campo" loading="lazy" onerror="this.parentNode.remove()"></button><button class="gal-i" type="button" data-full="img/infra/campos-3.jpg" aria-label="Ver en grande: Campos de lechuga al atardecer"><img src="img/infra/campos-3-m.jpg" alt="Campos de lechuga al atardecer" loading="lazy" onerror="this.parentNode.remove()"></button><button class="gal-i" type="button" data-full="img/infra/campos-4.jpg" aria-label="Ver en grande: Girasoles junto a los invernaderos"><img src="img/infra/campos-4-m.jpg" alt="Girasoles junto a los invernaderos" loading="lazy" onerror="this.parentNode.remove()"></button></div></div><span class="fn">01</span></div><div class="ifb"><h3>Campos experimentales</h3><p class="idato">4 campos de 1.800 m² cada uno</p><p>Parcelas a campo abierto donde se evalúan cultivos, variedades, fertilización y riego en las condiciones reales del clima de Piura.</p><dl><div><dt>Superficie</dt><dd>4 × 1.800 m²</dd></div><div><dt>Uso</dt><dd>Ensayos de cultivo y tesis</dd></div></dl></div></article>
+<article class="ifc"><div class="ifo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20V11a9 9 0 0 1 18 0v9"/><path d="M3 20h18"/><path d="M12 2v18"/><path d="M7.5 4.5 9 20M16.5 4.5 15 20"/></svg><div class="gal" aria-roledescription="carrusel" aria-label="Fotos: Invernaderos"><div class="gal-t"><button class="gal-i" type="button" data-full="img/infra/invernaderos-1.jpg" aria-label="Ver en grande: Invernadero con cultivo de pimiento"><img src="img/infra/invernaderos-1-m.jpg" alt="Invernadero con cultivo de pimiento" loading="lazy" onerror="this.parentNode.remove()"></button><button class="gal-i" type="button" data-full="img/infra/invernaderos-2.jpg" aria-label="Ver en grande: Tomate bajo invernadero"><img src="img/infra/invernaderos-2-m.jpg" alt="Tomate bajo invernadero" loading="lazy" onerror="this.parentNode.remove()"></button><button class="gal-i" type="button" data-full="img/infra/invernaderos-3.jpg" aria-label="Ver en grande: Invernadero de bambú"><img src="img/infra/invernaderos-3-m.jpg" alt="Invernadero de bambú" loading="lazy" onerror="this.parentNode.remove()"></button><button class="gal-i" type="button" data-full="img/infra/invernaderos-4.jpg" aria-label="Ver en grande: Visita al invernadero hidropónico"><img src="img/infra/invernaderos-4-m.jpg" alt="Visita al invernadero hidropónico" loading="lazy" onerror="this.parentNode.remove()"></button></div></div><span class="fn">02</span></div><div class="ifb"><h3>Invernaderos</h3><p class="idato">Bambú, hidropónico, vivero y fertirriego</p><p>Ambientes protegidos para cultivar en condiciones controladas y estudiar sistemas de producción intensiva.</p><dl><div><dt>Cantidad</dt><dd>4 invernaderos especializados</dd></div><div><dt>Uso</dt><dd>Agricultura protegida e hidroponía</dd></div></dl><a class="ilink" href="#invernaderos">Recorrer en 3D <i>↓</i></a></div></article>
+<article class="ifc"><div class="ifo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="13" width="18" height="7" rx="1"/><path d="M7 13v-2m5 2v-3m5 3v-2"/><path d="M12 10c0-2 1.5-3.5 3.5-3.5 0 2-1.5 3.5-3.5 3.5zM12 10c0-2-1.5-3.5-3.5-3.5 0 2 1.5 3.5 3.5 3.5z"/></svg><div class="gal" aria-roledescription="carrusel" aria-label="Fotos: Estación de siembra mecanizada"><div class="gal-t"><button class="gal-i" type="button" data-full="img/infra/siembra-1.jpg" aria-label="Ver en grande: Bandejas de plantines con riego aéreo"><img src="img/infra/siembra-1-m.jpg" alt="Bandejas de plantines con riego aéreo" loading="lazy" onerror="this.parentNode.remove()"></button><button class="gal-i" type="button" data-full="img/infra/siembra-2.jpg" aria-label="Ver en grande: Plantines listos para entregar"><img src="img/infra/siembra-2-m.jpg" alt="Plantines listos para entregar" loading="lazy" onerror="this.parentNode.remove()"></button><button class="gal-i" type="button" data-full="img/infra/siembra-3.jpg" aria-label="Ver en grande: Producción de plantines en bandejas"><img src="img/infra/siembra-3-m.jpg" alt="Producción de plantines en bandejas" loading="lazy" onerror="this.parentNode.remove()"></button><button class="gal-i" type="button" data-full="img/infra/siembra-4.jpg" aria-label="Ver en grande: Visita de estudiantes a la estación de siembra"><img src="img/infra/siembra-4-m.jpg" alt="Visita de estudiantes a la estación de siembra" loading="lazy" onerror="this.parentNode.remove()"></button></div></div><span class="fn">03</span></div><div class="ifb"><h3>Estación de siembra mecanizada</h3><p class="idato">Producción tecnificada de plantines</p><p>Siembra en bandejas y germinación controlada para obtener plantines sanos y uniformes, que se entregan a organizaciones de productores.</p><dl><div><dt>Producción 2025</dt><dd>+255.000 plantines</dd></div><div><dt>Destino</dt><dd>Organizaciones de productores</dd></div></dl></div></article>
+<article class="ifc"><div class="ifo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15c2 0 2 1.5 4.5 1.5S10 15 12 15s2 1.5 4.5 1.5S19 15 21 15"/><path d="M3 19c2 0 2 1.5 4.5 1.5S10 19 12 19s2 1.5 4.5 1.5S19 19 21 19"/><path d="M12 3s-4 4.5-4 7a4 4 0 0 0 8 0c0-2.5-4-7-4-7z"/></svg><div class="gal" aria-roledescription="carrusel" aria-label="Fotos: Reservorio"><div class="gal-t"><button class="gal-i" type="button" data-full="img/infra/reservorio-1.jpg" aria-label="Ver en grande: Reservorio de agua al atardecer"><img src="img/infra/reservorio-1-m.jpg" alt="Reservorio de agua al atardecer" loading="lazy" style="object-position:center" onerror="this.parentNode.remove()"></button><button class="gal-i" type="button" data-full="img/infra/reservorio-2.jpg" aria-label="Ver en grande: Reservorio de 2.200 m³ que abastece el riego"><img src="img/infra/reservorio-2-m.jpg" alt="Reservorio de 2.200 m³ que abastece el riego" loading="lazy" onerror="this.parentNode.remove()"></button><button class="gal-i" type="button" data-full="img/infra/reservorio-3.jpg" aria-label="Ver en grande: Desarenador del sistema de riego"><img src="img/infra/reservorio-3-m.jpg" alt="Desarenador del sistema de riego" loading="lazy" onerror="this.parentNode.remove()"></button></div></div><span class="fn">04</span></div><div class="ifb"><h3>Reservorio</h3><p class="idato">2.200 m³ de almacenamiento</p><p>Almacena el agua que abastece el riego de los campos y los invernaderos del centro.</p><dl><div><dt>Capacidad</dt><dd>2.200 m³</dd></div><div><dt>Incluye</dt><dd>Desarenador</dd></div><div><dt>Uso</dt><dd>Gestión del agua de riego</dd></div></dl></div></article>
+<article class="ifc"><div class="ifo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16l-2-9H6z"/><path d="M9 11c0-3 1.5-5 3-6 1.5 1 3 3 3 6"/><path d="M12 5v6"/><path d="M8 15h8"/></svg><div class="gal" aria-roledescription="carrusel" aria-label="Fotos: Área de compostaje"><div class="gal-t"><button class="gal-i" type="button" data-full="img/infra/compostaje-1.jpg" aria-label="Ver en grande: Pila de compost en su módulo"><img src="img/infra/compostaje-1-m.jpg" alt="Pila de compost en su módulo" loading="lazy" style="object-position:center" onerror="this.parentNode.remove()"></button><button class="gal-i" type="button" data-full="img/infra/compostaje-2.jpg" aria-label="Ver en grande: Módulos de compostaje techados"><img src="img/infra/compostaje-2-m.jpg" alt="Módulos de compostaje techados" loading="lazy" onerror="this.parentNode.remove()"></button><button class="gal-i" type="button" data-full="img/infra/compostaje-3.jpg" aria-label="Ver en grande: Vista general del área de compostaje"><img src="img/infra/compostaje-3-m.jpg" alt="Vista general del área de compostaje" loading="lazy" onerror="this.parentNode.remove()"></button><button class="gal-i" type="button" data-full="img/infra/compostaje-4.jpg" aria-label="Ver en grande: Material en proceso de compostaje"><img src="img/infra/compostaje-4-m.jpg" alt="Material en proceso de compostaje" loading="lazy" onerror="this.parentNode.remove()"></button></div></div><span class="fn">05</span></div><div class="ifb"><h3>Área de compostaje</h3><p class="idato">Abonos orgánicos y bioles</p><p>Transforma residuos de cosecha y materia orgánica en compost y bioles que nutren el suelo de forma sostenible.</p><dl><div><dt>Produce</dt><dd>Compost y bioles</dd></div><div><dt>Uso</dt><dd>Fertilización sostenible</dd></div></dl></div></article>
+<article class="ifc"><div class="ifo"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="17" r="3"/><circle cx="18" cy="18" r="2"/><path d="M10 17h6"/><path d="M4 14V9h7l2 5"/><path d="M11 9V5h4l1 4"/><path d="M20 16v-4h-7"/></svg><div class="gal" aria-roledescription="carrusel" aria-label="Fotos: Maquinaria agrícola"><div class="gal-t"><button class="gal-i" type="button" data-full="img/infra/maquinaria-1.jpg" aria-label="Ver en grande: Tractor preparando el suelo en una demostración"><img src="img/infra/maquinaria-1-m.jpg" alt="Tractor preparando el suelo en una demostración" loading="lazy" style="object-position:center" onerror="this.parentNode.remove()"></button><button class="gal-i" type="button" data-full="img/infra/maquinaria-2.jpg" aria-label="Ver en grande: Demostración de motocultor a productores"><img src="img/infra/maquinaria-2-m.jpg" alt="Demostración de motocultor a productores" loading="lazy" onerror="this.parentNode.remove()"></button><button class="gal-i" type="button" data-full="img/infra/maquinaria-3.jpg" aria-label="Ver en grande: Trasplantadora mecánica de plantines"><img src="img/infra/maquinaria-3-m.jpg" alt="Trasplantadora mecánica de plantines" loading="lazy" onerror="this.parentNode.remove()"></button><button class="gal-i" type="button" data-full="img/infra/maquinaria-4.jpg" aria-label="Ver en grande: Trasplantadora trabajando en campo"><img src="img/infra/maquinaria-4-m.jpg" alt="Trasplantadora trabajando en campo" loading="lazy" onerror="this.parentNode.remove()"></button></div></div><span class="fn">06</span></div><div class="ifb"><h3>Maquinaria agrícola</h3><p class="idato">Mecanización y tecnologías agrícolas italianas</p><p>Equipos para mecanizar las labores del campo y demostrar a los productores tecnologías agrícolas italianas.</p><dl><div><dt>Origen</dt><dd>Tecnología italiana</dd></div><div><dt>Equipos</dt><dd>Tractor, trasplantadora y motocultor</dd></div><div><dt>Uso</dt><dd>Mecanización y demostración</dd></div></dl></div></article>
 </div></div></section>
 
 <section id="invernaderos" class="dark"><div class="wrap rev">
@@ -992,12 +1015,15 @@ requestAnimationFrame(function loop(now){const dt=Math.min(.05,(now-last)/1e3);l
  $$(".ln.chips li").forEach(function(l,i){l.style.setProperty("--c",i)});
  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var t=e.target;
    if(t.matches(".head h2,.t2,.band h2"))t.classList.add("tin");else t.classList.add("in");io.unobserve(t)})},{threshold:.15,rootMargin:"0px 0px -6% 0px"});
- T.concat(G).forEach(function(x){io.observe(x)});
+ T.forEach(function(x){io.observe(x)});
+ /* los grupos de fichas pueden ser más altos que el celular: entran al asomar, sin esperar un porcentaje */
+ var ig=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");ig.unobserve(e.target)}})},{rootMargin:"0px 0px -12% 0px"});
+ G.forEach(function(x){ig.observe(x)});
  /* 3. luz que sigue al cursor e inclinación 3D */
  function bindCard(c){if(c.dataset.mv)return;c.dataset.mv=1;var tilt=c.matches(".ifc,.ln,.soc");if(tilt)c.classList.add("tilt");
   c.addEventListener("pointermove",function(e){var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
    c.style.setProperty("--mx",(x*100)+"%");c.style.setProperty("--my",(y*100)+"%");
-   if(tilt&&e.pointerType=="mouse")c.style.transform="perspective(900px) rotateX("+((.5-y)*6).toFixed(2)+"deg) rotateY("+((x-.5)*7).toFixed(2)+"deg) translateY(-6px)"});
+   if(tilt&&e.pointerType=="mouse")c.style.transform=e.target.closest(".gal")?"":"perspective(900px) rotateX("+((.5-y)*6).toFixed(2)+"deg) rotateY("+((x-.5)*7).toFixed(2)+"deg) translateY(-6px)"});
   c.addEventListener("pointerleave",function(){c.style.transform=""})}
  $$(".ifc,.ln,.soc,.nw,.mvv article").forEach(bindCard);
  /* 4. contadores de los indicadores */
@@ -1016,33 +1042,141 @@ requestAnimationFrame(function loop(now){const dt=Math.min(.05,(now-last)/1e3);l
  addEventListener("scroll",function(){if(!tk){tk=true;requestAnimationFrame(frame)}},{passive:true});addEventListener("resize",frame);frame();
 })();
 </script>
-<div class="lbx" id="lbx" role="dialog" aria-modal="true" aria-label="Foto ampliada" hidden>
+<div class="lbx" id="lbx" role="dialog" aria-modal="true" aria-labelledby="lbxT" hidden>
 <div class="lbx-h"><span id="lbxT"></span><button class="lbx-x" type="button" aria-label="Cerrar"><svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
-<div class="lbx-m"><button class="lbx-a p" type="button" aria-label="Foto anterior"><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button><figure><img id="lbxI" alt=""></figure><button class="lbx-a n" type="button" aria-label="Foto siguiente"><svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button></div>
-<p class="lbx-f" id="lbxF"></p></div>
+<div class="cf" id="cf"></div>
+<div class="lbx-f"><p id="lbxF" aria-live="polite"></p>
+<div class="lbx-n"><button class="lbx-a p" type="button" aria-label="Foto anterior"><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button><span id="lbxN"></span><div class="lbx-r" id="lbxR"></div><button class="lbx-a n" type="button" aria-label="Foto siguiente"><svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button></div></div></div>
 <script>
-/* galerías de infraestructura: deslizar en la ficha y ver en grande al tocar */
-(function(){var L=document.getElementById("lbx"),LI=document.getElementById("lbxI"),LF=document.getElementById("lbxF"),LT=document.getElementById("lbxT"),cur=null,idx=0,back=null;
- function items(g){return Array.prototype.slice.call(g.querySelectorAll(".gal-i"))}
- document.querySelectorAll(".gal").forEach(function(g){var t=g.querySelector(".gal-t"),d=g.querySelectorAll(".gal-d i"),c=g.querySelector(".gal-c"),p=g.querySelector(".gal-p"),n=g.querySelector(".gal-n");
-  function at(){return Math.round(t.scrollLeft/(t.clientWidth||1))}
-  function sync(){var it=items(g),i=Math.min(at(),it.length-1);d.forEach(function(e,j){e.classList.toggle("on",j==i);e.hidden=j>=it.length});c.textContent=(i+1)+" / "+it.length;p.disabled=i<=0;n.disabled=i>=it.length-1;
-   if(it.length<2){c.hidden=true;g.querySelector(".gal-d").hidden=true}}
-  function go(i){t.scrollTo({left:i*t.clientWidth})}
-  p.addEventListener("click",function(e){e.stopPropagation();go(at()-1)});n.addEventListener("click",function(e){e.stopPropagation();go(at()+1)});
-  var tk;t.addEventListener("scroll",function(){clearTimeout(tk);tk=setTimeout(sync,60)},{passive:true});addEventListener("resize",sync);
-  t.addEventListener("click",function(e){var b=e.target.closest(".gal-i");if(b)open(g,items(g).indexOf(b),b)});
-  g.addEventListener("keydown",function(e){if(e.key=="ArrowRight"){go(at()+1);e.preventDefault()}else if(e.key=="ArrowLeft"){go(at()-1);e.preventDefault()}});
-  g.gsync=sync;sync();setTimeout(sync,1500)});
- function show(i){var it=items(cur);idx=(i+it.length)%it.length;var b=it[idx],im=b.querySelector("img");LI.src=b.dataset.full;LI.alt=im.alt;LF.textContent=im.alt;
-  LT.textContent=cur.getAttribute("aria-label").replace("Fotos: ","")+" · "+(idx+1)+" / "+it.length;L.querySelectorAll(".lbx-a").forEach(function(a){a.hidden=it.length<2})}
- function open(g,i,b){cur=g;back=b;show(i);L.hidden=false;document.documentElement.style.overflow="hidden";requestAnimationFrame(function(){L.classList.add("on")});L.querySelector(".lbx-x").focus()}
- function close(){L.classList.remove("on");L.hidden=true;document.documentElement.style.overflow="";var t=cur.querySelector(".gal-t");t.style.scrollBehavior="auto";t.scrollLeft=idx*t.clientWidth;t.style.scrollBehavior="";cur.gsync();if(back){var it=items(cur);(it[idx]||back).focus({preventScroll:true})}}
- L.querySelector(".lbx-x").addEventListener("click",close);L.querySelector(".lbx-a.p").addEventListener("click",function(){show(idx-1)});L.querySelector(".lbx-a.n").addEventListener("click",function(){show(idx+1)});
- L.addEventListener("click",function(e){if(e.target==L||e.target.classList.contains("lbx-m")||e.target.tagName=="FIGURE")close()});
- addEventListener("keydown",function(e){if(L.hidden)return;if(e.key=="Escape")close();else if(e.key=="ArrowRight")show(idx+1);else if(e.key=="ArrowLeft")show(idx-1);
-  else if(e.key=="Tab"){var f=Array.prototype.filter.call(L.querySelectorAll("button"),function(b){return !b.hidden&&b.offsetParent}),a=f.indexOf(document.activeElement);if(e.shiftKey&&a<=0){f[f.length-1].focus();e.preventDefault()}else if(!e.shiftKey&&a==f.length-1){f[0].focus();e.preventDefault()}}});
- var x0=null;LI.addEventListener("touchstart",function(e){x0=e.touches[0].clientX},{passive:true});LI.addEventListener("touchend",function(e){if(x0==null)return;var dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>40)show(idx+(dx<0?1:-1))});
+/* galerías de infraestructura.
+   En la ficha: mazo de fotos que se pasa con flechas, puntos o arrastrando ("Memories Card", 21st.dev).
+   Al tocar una foto: abanico 3D con reflejo ("Cover Deck", 21st.dev).
+   Los textos salen del alt de cada foto; flechas, puntos y contador se crean solos. */
+(function(){
+ var RM=matchMedia("(prefers-reduced-motion: reduce)");
+ var FL='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="',ANT=FL+'m15 18-6-6 6-6"/></svg>',SIG=FL+'m9 18 6-6-6-6"/></svg>';
+
+ /* resortes: cada uno anima los valores de p hacia t y llama a draw */
+ var vivos=new Set(),raf=0,antes=0;
+ function paso(ahora){var dt=Math.min((ahora-antes)/1000,.05);antes=ahora;
+  vivos.forEach(function(s){var quieto=true,n=Math.max(1,Math.ceil(dt/.008)),h=dt/n;
+   for(var k in s.t){for(var j=0;j<n;j++){s.v[k]+=((s.t[k]-s.p[k])*s.k-s.v[k]*s.c)*h;s.p[k]+=s.v[k]*h}
+    if(Math.abs(s.t[k]-s.p[k])<.001&&Math.abs(s.v[k])<.01){s.p[k]=s.t[k];s.v[k]=0}else quieto=false}
+   if(quieto)vivos.delete(s);s.draw()});
+  raf=vivos.size?requestAnimationFrame(paso):0}
+ function resorte(p,k,c,draw){var s={p:p,t:Object.assign({},p),v:{},k:k,c:c,draw:draw};for(var i in p)s.v[i]=0;
+  s.a=function(t,ya){Object.assign(s.t,t);
+   if(ya||RM.matches){for(var i in t){s.p[i]=t[i];s.v[i]=0}s.draw();return}
+   vivos.add(s);if(!raf){antes=performance.now();raf=requestAnimationFrame(paso)}};
+  return s}
+ function aparecer(els){if(RM.matches)return;els.forEach(function(e,i){e.animate([{opacity:0,transform:"translateY(10px)",filter:"blur(8px)"},{opacity:1,transform:"none",filter:"blur(0)"}],{duration:320,delay:90+i*40,easing:"cubic-bezier(.215,.61,.355,1)",fill:"backwards"})})}
+
+ /* ---------- mazo en la ficha ---------- */
+ var LUGAR=[{x:0,y:0,e:1,r:0},{x:20,y:9,e:.95,r:6},{x:-20,y:13,e:.92,r:-6},{x:0,y:20,e:.88,r:2}];
+ document.querySelectorAll(".gal").forEach(function(g,gi){
+  var t=g.querySelector(".gal-t"),fotos=[],orden=[],barra,voz,puntos=[],visto=false,arrastro=false;
+  g.setAttribute("role","group");
+  voz=document.createElement("span");voz.className="gal-s";voz.setAttribute("aria-live","polite");
+  barra=document.createElement("div");barra.className="gal-b";g.append(barra,voz);
+
+  function armar(){
+   fotos=[].slice.call(t.querySelectorAll(".gal-i"));g.hidden=!fotos.length;barra.hidden=fotos.length<2;
+   fotos.forEach(function(b,i){var im=b.querySelector("img");im.draggable=false;
+    if(!b.res){var c=document.createElement("span"),k=document.createElement("span");c.className="gal-c";k.className="gal-k";k.textContent=im.alt;b.append(k,c);
+     b.res=resorte({x:0,y:50,e:.8,r:0,ix:0,iy:0,o:0},260,25,function(){var p=b.res.p;
+      b.style.transform="translate("+p.x.toFixed(2)+"px,"+p.y.toFixed(2)+"px) scale("+p.e.toFixed(4)+") rotateX("+p.ix.toFixed(2)+"deg) rotateY("+p.iy.toFixed(2)+"deg) rotate("+p.r.toFixed(2)+"deg)";
+      b.style.opacity=Math.min(1,Math.max(0,p.o)).toFixed(3)});b.res.draw()}
+    b.querySelector(".gal-c").textContent=(i+1)+" / "+fotos.length});
+   orden=orden.filter(function(b){return fotos.indexOf(b)>=0});fotos.forEach(function(b){if(orden.indexOf(b)<0)orden.push(b)});
+   barra.innerHTML='<button class="gal-a" type="button" aria-label="Foto anterior">'+ANT+"</button>"+fotos.map(function(b,i){return '<button class="gal-d" type="button" aria-label="Ver foto '+(i+1)+'"><i></i></button>'}).join("")+'<button class="gal-a" type="button" aria-label="Foto siguiente">'+SIG+"</button>";
+   puntos=[].slice.call(barra.querySelectorAll(".gal-d"));colocar()}
+  function colocar(ya){orden.forEach(function(b,i){var f=!i;
+    if(f)b.removeAttribute("aria-hidden");else b.setAttribute("aria-hidden","true");b.tabIndex=f?0:-1;
+    if(b.vuela)return;b.style.zIndex=orden.length-i;
+    if(visto){var l=LUGAR[Math.min(i,3)];b.res.a({x:l.x,y:l.y,e:l.e,r:l.r,ix:0,iy:0,o:i>3?0:1},ya)}});
+   puntos.forEach(function(p,i){if(fotos[i]==orden[0])p.setAttribute("aria-current","true");else p.removeAttribute("aria-current")})}
+  /* la foto sale hacia un lado y ahí cambia de nivel: pasa al fondo o viene al frente */
+  function volar(b,lado){if(RM.matches)return;clearTimeout(b.vuela);b.res.a({x:lado*t.clientWidth*.92,y:0,r:lado*14,ix:0,iy:0});
+   b.vuela=setTimeout(function(){b.vuela=0;colocar()},210)}
+  function cambio(foco){colocar();var b=orden[0];aparecer([b.querySelector(".gal-c"),b.querySelector(".gal-k")]);
+   voz.textContent=b.querySelector("img").alt+", foto "+(fotos.indexOf(b)+1)+" de "+fotos.length;if(foco)b.focus({preventScroll:true})}
+  function mover(dir,lado){if(orden.length<2)return;var foco=t.contains(document.activeElement);
+   if(dir>0){var a=orden.shift();orden.push(a);volar(a,lado||-1)}else{var u=orden.pop();orden.unshift(u);volar(u,lado||-1)}
+   cambio(foco)}
+  g.irA=function(i,ya){var n=orden.indexOf(fotos[i]);if(n<1)return;var a=orden[0];orden=orden.slice(n).concat(orden.slice(0,n));
+   if(ya)colocar(true);else{volar(a,-1);cambio()}};
+
+  barra.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var i=puntos.indexOf(b);
+   if(i>=0)g.irA(i);else mover(b==barra.firstChild?-1:1)});
+  g.addEventListener("keydown",function(e){if(e.key=="ArrowRight"){mover(1);e.preventDefault()}else if(e.key=="ArrowLeft"){mover(-1);e.preventDefault()}});
+  t.addEventListener("click",function(e){var b=e.target.closest(".gal-i");if(b&&!arrastro)abrir(g,fotos,fotos.indexOf(b))});
+  t.addEventListener("pointermove",function(e){var b=orden[0];if(e.pointerType!="mouse"||e.buttons||!b||b.vuela||!visto)return;var r=t.getBoundingClientRect();
+   b.res.a({ix:-((e.clientY-r.top)/r.height-.5)*16,iy:((e.clientX-r.left)/r.width-.5)*16})});
+  t.addEventListener("pointerleave",function(){var b=orden[0];if(b&&visto&&!b.vuela)b.res.a({ix:0,iy:0})});
+  t.addEventListener("pointerdown",function(e){arrastro=false;var b=e.target.closest(".gal-i");if(!b||b!=orden[0]||b.vuela||e.button||!e.isPrimary||fotos.length<2)return;
+   var x0=e.clientX,dx=0;
+   function mv(ev){if(ev.pointerId!=e.pointerId)return;dx=ev.clientX-x0;if(!arrastro){if(Math.abs(dx)<6)return;arrastro=true;b.setPointerCapture(e.pointerId)}
+    b.res.a({x:dx*.8,r:dx*.04,ix:0,iy:0},true)}
+   function fin(ev){if(ev.pointerId!=e.pointerId)return;removeEventListener("pointermove",mv);removeEventListener("pointerup",fin);removeEventListener("pointercancel",fin);
+    if(!arrastro)return;if(ev.type=="pointerup"&&Math.abs(dx)>60)mover(1,dx<0?-1:1);else colocar()}
+   addEventListener("pointermove",mv);addEventListener("pointerup",fin);addEventListener("pointercancel",fin)});
+  /* si falta un archivo, su foto se quita sola (onerror) y el mazo se rearma */
+  t.addEventListener("error",function(){setTimeout(armar)},true);
+  armar();
+  new IntersectionObserver(function(es,o){if(!es.some(function(e){return e.isIntersecting}))return;o.disconnect();setTimeout(function(){visto=true;colocar()},(gi%3)*110)},{threshold:.2}).observe(g)});
+
+ /* ---------- abanico 3D a pantalla completa ---------- */
+ var L=document.getElementById("lbx"),S=document.getElementById("cf"),T=document.getElementById("lbxT"),F=document.getElementById("lbxF"),N=document.getElementById("lbxN"),R=document.getElementById("lbxR");
+ var gal=null,caras=[],act=0,ancho=1,loop=false,movio=false,rueda=0;
+ function suave(v){v=Math.min(Math.max(v,0),1);return v*v*(3-2*v)}
+ function mod(a,n){return(a%n+n)%n}
+ var pos=resorte({p:0},170,28,pintar),abre=resorte({a:0},120,20,pintar);
+ function pintar(){var n=caras.length,fin=loop?Math.min(2.5,n/2):2.5;
+  caras.forEach(function(c,i){var o=i-pos.p.p;if(loop)o-=n*Math.round(o/n);
+   var d=Math.abs(o),s=o<0?-1:1,g=suave(d/.65),a=abre.p.a;
+   var x=s*(.24*d+.42*suave(d))*ancho*a,z=-(.05*Math.max(0,d-.65)+.5*g)*ancho,op=1-suave((d-1)/(fin-1));
+   c.el.style.transform="translate(-50%,-50%) translate3d("+x.toFixed(1)+"px,0,"+z.toFixed(1)+"px) rotateY("+(-s*42*g*a).toFixed(2)+"deg) scale("+(1-g*(1-c.lat)).toFixed(3)+")";
+   c.el.style.opacity=op.toFixed(3);c.el.style.visibility=op<.01?"hidden":"";c.el.style.zIndex=Math.round(1000-d*10);
+   c.el.style.setProperty("--s",(.5*suave(d/1.2)).toFixed(3))})}
+ function medir(){if(!gal)return;var W=S.clientWidth,H=S.clientHeight*.78,mx=W<700?W*.8:Math.min(W*.6,1100);ancho=Math.min(mx,H*4/3);S.style.perspective=ancho*2.75+"px";
+  caras.forEach(function(c){var h=Math.min(H,mx/c.r,c.nh*1.7);c.el.style.height=h+"px";c.el.style.width=h*c.r+"px";c.lat=Math.min(1,ancho*.75/h)});pintar()}
+ function marcar(i){act=i;var c=caras[i];F.textContent=c.alt;aparecer([F]);N.textContent=(i+1)+" / "+caras.length;
+  caras.forEach(function(k,j){k.el.classList.toggle("on",j==i);var b=R.children[j];if(j==i)b.setAttribute("aria-current","true");else b.removeAttribute("aria-current")})}
+ function ir(p){var n=caras.length;if(!loop)p=Math.min(Math.max(p,0),n-1);pos.a({p:p});var i=mod(p,n);if(i!=act)marcar(i)}
+ function lado(d){var p=Math.round(pos.t.p)+d;ir(loop?p:mod(p,caras.length))}
+ function hasta(i){var n=caras.length;ir(loop?i+n*Math.round((pos.t.p-i)/n):i)}
+ function abrir(g,fotos,i){gal=g;S.textContent="";R.textContent="";T.textContent=g.getAttribute("aria-label").replace("Fotos: ","");
+  caras=fotos.map(function(b,j){var m=b.querySelector("img"),el=document.createElement("div"),f=document.createElement("div"),r=document.createElement("div"),im=new Image(),re=new Image(),p=document.createElement("button");
+   var c={el:el,alt:m.alt,im:im,src:b.dataset.full,r:m.naturalWidth?m.naturalWidth/m.naturalHeight:4/3,nh:9999,lat:1};
+   el.className="cf-c";f.className="cf-f";r.className="cf-r";f.style.backgroundImage='url("'+m.src+'")';im.alt=m.alt;re.alt="";re.src=m.src;im.draggable=re.draggable=false;
+   im.onload=function(){c.r=im.naturalWidth/im.naturalHeight;c.nh=im.naturalHeight;im.style.opacity="";medir()};im.onerror=function(){im.remove()};im.style.opacity=0;
+   f.append(im);r.append(re);r.setAttribute("aria-hidden","true");el.append(f,r);S.append(el);
+   p.type="button";p.setAttribute("aria-label","Ver foto "+(j+1));p.innerHTML="<i></i>";p.onclick=function(){hasta(j)};R.append(p);return c});
+  loop=caras.length>2;L.querySelector(".lbx-n").hidden=caras.length<2;L.querySelector(".lbx-n").style.display=caras.length<2?"none":"";
+  /* primero la foto elegida, después las demás */
+  function resto(){caras.forEach(function(c){if(!c.im.src)c.im.src=c.src})}
+  var im=caras[i].im;im.addEventListener("load",resto);im.addEventListener("error",resto);im.src=caras[i].src;
+  clearTimeout(L.cierra);L.hidden=false;document.documentElement.style.overflow="hidden";
+  pos.a({p:i},true);abre.a({a:0},true);marcar(i);medir();abre.a({a:1});
+  requestAnimationFrame(function(){L.classList.add("on")});L.querySelector(".lbx-x").focus()}
+ function cerrar(){if(!gal)return;var g=gal;gal=null;clearTimeout(rueda);L.classList.remove("on");L.cierra=setTimeout(function(){L.hidden=true;S.textContent=""},RM.matches?0:250);
+  document.documentElement.style.overflow="";g.irA(act,true);var b=g.querySelector(".gal-i:not([aria-hidden])");if(b)b.focus({preventScroll:true})}
+ L.querySelector(".lbx-x").addEventListener("click",cerrar);
+ L.querySelector(".lbx-a.p").addEventListener("click",function(){lado(-1)});L.querySelector(".lbx-a.n").addEventListener("click",function(){lado(1)});
+ S.addEventListener("click",function(e){if(movio)return;var el=e.target.closest(".cf-c");if(!el)return cerrar();caras.forEach(function(c,i){if(c.el==el)hasta(i)})});
+ S.addEventListener("pointerdown",function(e){movio=false;if(e.button||!e.isPrimary||caras.length<2)return;var x0=e.clientX,p0=pos.p.p,hist=[[e.timeStamp,x0]];
+  function mv(ev){if(ev.pointerId!=e.pointerId)return;var dx=ev.clientX-x0;if(!movio){if(Math.abs(dx)<6)return;movio=true;S.setPointerCapture(e.pointerId);S.classList.add("arr")}
+   hist.push([ev.timeStamp,ev.clientX]);while(hist.length>2&&ev.timeStamp-hist[0][0]>100)hist.shift();
+   var p=p0-dx/(ancho*.5),u=caras.length-1;if(!loop)p=p<0?p*.35:p>u?u+(p-u)*.35:p;pos.a({p:p},true)}
+  function fin(ev){if(ev.pointerId!=e.pointerId)return;removeEventListener("pointermove",mv);removeEventListener("pointerup",fin);removeEventListener("pointercancel",fin);S.classList.remove("arr");if(!movio||!gal)return;
+   var a=hist[0],b=hist[hist.length-1],v=b[0]>a[0]&&ev.timeStamp-b[0]<80?(b[1]-a[1])/(b[0]-a[0])*1000:0;
+   ir(Math.round(pos.p.p-v*.15/(ancho*.5)))}
+  addEventListener("pointermove",mv);addEventListener("pointerup",fin);addEventListener("pointercancel",fin)});
+ S.addEventListener("wheel",function(e){if(Math.abs(e.deltaX)<=Math.abs(e.deltaY)||caras.length<2)return;e.preventDefault();
+  var p=pos.p.p+e.deltaX/(ancho*.5);pos.a({p:loop?p:Math.min(Math.max(p,0),caras.length-1)},true);clearTimeout(rueda);rueda=setTimeout(function(){ir(Math.round(pos.p.p))},120)},{passive:false});
+ addEventListener("resize",medir);
+ addEventListener("keydown",function(e){if(!gal)return;if(e.key=="Escape")cerrar();else if(e.key=="ArrowRight")lado(1);else if(e.key=="ArrowLeft")lado(-1);
+  else if(e.key=="Tab"){var f=[].filter.call(L.querySelectorAll("button"),function(b){return b.offsetParent}),a=f.indexOf(document.activeElement);if(e.shiftKey&&a<=0){f[f.length-1].focus();e.preventDefault()}else if(!e.shiftKey&&a==f.length-1){f[0].focus();e.preventDefault()}}});
 })();
 </script>
 </body></html>
